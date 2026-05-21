@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bản Phân Công Nhiệm Vụ - QL_PhongGym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Urbanist', 'sans-serif'],
+                        title: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Urbanist', sans-serif; background-color: #05070a; }
+        .font-title { font-family: 'Space Grotesk', sans-serif; }
+    </style>
+</head>
+<body class="text-slate-300 min-h-screen antialiased selection:bg-[#c9ff4d] selection:text-black">
+
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-[10%] -right-[10%] w-[300px] h-[300px] md:w-[600px] md:h-[600px] rounded-full bg-[#c9ff4d]/10 blur-[120px]"></div>
+        <div class="absolute -bottom-[10%] -left-[10%] w-[250px] h-[250px] md:w-[500px] md:h-[500px] rounded-full bg-blue-500/5 blur-[100px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 py-8 md:py-16">
+        
+        <header class="border-b border-slate-800/60 pb-8 mb-12 text-center md:text-left">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <h1 class="text-3xl md:text-5xl font-bold text-white font-title tracking-tight uppercase">
+                        Kế Hoạch <span class="text-[#c9ff4d]">Phân Việc</span> Nhóm
+                    </h1>
+                </div> 
+                </div>
+            </div>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            
+            <section class="bg-[#0a0e14] border border-slate-800/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between hover:border-[#c9ff4d]/30 transition-all duration-300 shadow-2xl shadow-black/50">
+                <div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-[#c9ff4d]/10 border border-[#c9ff4d]/20 flex items-center justify-center text-[#c9ff4d] text-xl font-bold">1</div>
+                        <div>
+                            <h2 class="text-xl font-bold text-white font-title">THÀNH VIÊN 1</h2>
+                            <p class="text-xs text-[#c9ff4d] font-semibold tracking-wider uppercase mt-0.5">Nhóm chức năng Lễ Tân</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-6 bg-[#131a26] p-3 rounded-xl border border-slate-800">
+                        <i class="fa-solid fa-folder-open mr-2 text-[#c9ff4d]"></i>Phụ trách màn hình chính: <strong class="text-slate-200">LeTanView.xaml</strong> (Sử dụng TabControl)
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="border-l-2 border-slate-800 pl-4 space-y-2">
+                            <h3 class="text-md font-bold text-white flex items-center gap-2"><i class="fa-solid fa-user-check text-xs text-[#c9ff4d]"></i> 1. Quản lý Hội viên (KhachHangView)</h3>
+                            <p class="text-xs text-slate-400 font-medium"><span class="text-slate-300 font-semibold">UI:</span> DataGrid danh sách; Form điền thông tin khách hàng; Nút Thêm/Sửa/Xóa.</p>
+                            <p class="text-xs text-slate-400 font-medium"><span class="text-slate-300 font-semibold">Logic/SQL:</span> KhachHangViewModel.cs tương tác bảng KHACH_HANG.</p>
+                        </div>
+                        <div class="border-l-2 border-slate-800 pl-4 space-y-2">
+                            <h3 class="text-md font-bold text-white flex items-center gap-2"><i class="fa-solid fa-credit-card text-xs text-[#c9ff4d]"></i> 2. Đăng ký Gói & Thanh toán</h3>
+                            <p class="text-xs text-slate-400 font-medium"><span class="text-slate-300 font-semibold">UI:</span> ComboBox chọn KH & gói; DatePicker chọn ngày bắt đầu; Nút Thanh Toán.</p>
+                            <p class="text-xs text-slate-400 font-medium"><span class="text-slate-300 font-semibold">Logic/SQL:</span> DangKyGoiTapViewModel.cs tính hạn thẻ, lưu bảng THE_HOI_VIEN & THANH_TOAN.</p>
+                        </div>
+                        <div class="border-l-2 border-slate-800 pl-4 space-y-2">
+                            <h3 class="text-md font-bold text-white flex items-center gap-2"><i class="fa-solid fa-stopwatch text-xs text-[#c9ff4d]"></i> 3. Điểm danh ra vào (CheckInView)</h3>
+                            <p class="text-xs text-slate-400 font-medium"><span class="text-slate-300 font-semibold">UI:</span> Ô nhập nhanh Mã KH/Mã thẻ + Nút Check-in; DataGrid hiển thị khách đang tập.</p>
+                            <p class="text-xs text-slate-400 font-medium"><span class="text-slate-300 font-semibold">Logic/SQL:</span> CheckInViewModel.cs ghi dữ liệu thời gian thực vào bảng CHECK_IN.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-[#0a0e14] border border-slate-800/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between hover:border-[#c9ff4d]/30 transition-all duration-300 shadow-2xl shadow-black/50">
+                <div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-[#c9ff4d]/10 border border-[#c9ff4d]/20 flex items-center justify-center text-[#c9ff4d] text-xl font-bold">2</div>
+                        <div>
+                            <h2 class="text-xl font-bold text-white font-title">THÀNH VIÊN 2</h2>
+                            <p class="text-xs text-[#c9ff4d] font-semibold tracking-wider uppercase mt-0.5">Chuyên Môn & Thiết Bị</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-6 bg-[#131a26] p-3 rounded-xl border border-slate-800">
+                        <i class="fa-solid fa-folder-open mr-2 text-[#c9ff4d]"></i>Phụ trách màn hình chính: <strong class="text-slate-200">PTView.xaml</strong> (Sử dụng TabControl)
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="border-l-2 border-slate-800 pl-4 space-y-2">
+                            <h3 class="text-md font-bold text-white flex items-center gap-2"><i class="fa-solid fa-dumbbell text-xs text-[#c9ff4d]"></i> 1. Quản lý Huấn luyện viên (PT)</h3>
+                            <p class="text-xs text-slate-400 font-medium"><span class="text-slate-300 font-semibold">UI:</span> DataGrid danh sách PT; Form nhập thông tin cá nhân/lương PT; Bộ nút CRUD.</p>
+                            <p class="text-xs text-slate-400 font-medium"><span class="text-slate-300 font-semibold">Logic/SQL:</span> HuanLuyenVienViewModel.cs tương tác bảng HUAN_LUYEN_VIEN.</p>
+                        </div>
+                        <div class="border-l-2 border-slate-800 pl-4 space-y-2">
+                            <h3 class="text-md font-bold text-white flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-xs text-[#c9ff4d]"></i> 2. Quản lý Lớp học (LopHocView)</h3>
+                            <p class="text-xs text-slate-400 font-medium"><span class="text-slate-300 font-semibold">UI:</span> Danh sách lớp học; Form tạo lớp; Form xếp lịch & thêm học viên vào lớp.</p>
+                            <p class="text-xs text-slate-400 font-medium"><span class="text-slate-300 font-semibold">Logic/SQL:</span> LopHocViewModel.cs xếp lớp, kiểm tra sĩ số, lưu bảng DANG_KY.</p>
+                        </div>
+                        <div class="border-l-2 border-slate-800 pl-4 space-y-2">
+                            <h3 class="text-md font-bold text-white flex items-center gap-2"><i class="fa-solid fa-screwdriver-wrench text-xs text-[#c9ff4d]"></i> 3. Quản lý Thiết bị (ThietBiView)</h3>
+                            <p class="text-xs text-slate-400 font-medium"><span class="text-slate-300 font-semibold">UI:</span> Danh sách máy tập; Bộ lọc trạng thái thông minh (Hoạt động/Hỏng/Bảo trì).</p>
+                            <p class="text-xs text-slate-400 font-medium"><span class="text-slate-300 font-semibold">Logic/SQL:</span> ThietBiViewModel.cs cập nhật nhanh tình trạng máy xuống bảng THIET_BI.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-[#0a0e14] border border-slate-800/80 rounded-3xl p-6 md:p-8 lg:col-span-2 hover:border-[#c9ff4d]/30 transition-all duration-300 shadow-2xl shadow-black/50">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 pb-6 border-b border-slate-800/60">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-[#c9ff4d]/10 border border-[#c9ff4d]/20 flex items-center justify-center text-[#c9ff4d] text-xl font-bold">3</div>
+                        <div>
+                            <h2 class="text-xl font-bold text-white font-title">THÀNH VIÊN 3</h2>
+                            <p class="text-xs text-[#c9ff4d] font-semibold tracking-wider uppercase mt-0.5">Giao Diện Chính & Dashboard Thống Kê</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 flex-wrap text-xs font-semibold text-slate-400">
+                        <span class="bg-[#131a26] border border-slate-800 px-3 py-1.5 rounded-xl"><i class="fa-solid fa-gauge mr-1.5 text-[#c9ff4d]"></i>HomeView.xaml</span>
+                        <span class="bg-[#131a26] border border-slate-800 px-3 py-1.5 rounded-xl"><i class="fa-solid fa-window-maximize mr-1.5 text-[#c9ff4d]"></i>MainWindow.xaml</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-2">
+                        <h3 class="text-md font-bold text-white flex items-center gap-2"><i class="fa-solid fa-chart-pie text-xs text-[#c9ff4d]"></i> 1. Trang chủ / Dashboard Thống Kê</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed"><span class="text-slate-300 font-semibold">UI:</span> Thiết kế cụm Card UI hiển thị các thông số động: Tổng hội viên đang tập, doanh thu tháng, số lượng máy lỗi cần sửa. Làm thêm biểu đồ cột trực quan nếu kịp.</p>
+                        <p class="text-sm text-slate-400 leading-relaxed"><span class="text-slate-300 font-semibold">Logic/SQL:</span> Code file HomeViewModel.cs dùng ExecuteQuery() để triệu hồi dữ liệu tổng hợp từ các VIEW và Stored Procedure thống kê trong SQL Server.</p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-md font-bold text-white flex items-center gap-2"><i class="fa-solid fa-palette text-xs text-[#c9ff4d]"></i> 2. Đồng bộ & Làm mịn Sidebar Menu</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed"><span class="text-slate-300 font-semibold">Nhiệm vụ:</span> Tinh chỉnh thẩm mỹ cho thanh Sidebar trên MainWindow.xaml (Màu sắc Dark Mode, hiệu ứng phát sáng khi di chuột, bo góc mượt mà).</p>
+                        <p class="text-sm text-slate-400 leading-relaxed"><span class="text-slate-300 font-semibold">Đảm bảo:</span> Cơ chế gán DataContext hoạt động ổn định, click menu chuyển trang mượt mà, không giật lag giữa các phân vùng của Thành viên 1 và 2.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
